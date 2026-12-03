@@ -80,10 +80,9 @@
             command = "${pkgs.systemd}/bin/loginctl lock-session";
           }
         ];
-        events = {
-          before-sleep = "${pkgs.systemd}/bin/loginctl lock-session";
-          lock = "${pkgs.systemd}/bin/loginctl lock-session";
-        };
+        # No `lock` event: it fires on the very signal `loginctl lock-session`
+        # emits, so handling it with that command loops forever.
+        events.before-sleep = "${pkgs.systemd}/bin/loginctl lock-session";
       };
     };
 }
