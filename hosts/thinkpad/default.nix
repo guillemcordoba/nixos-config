@@ -68,18 +68,12 @@
         )
       );
 
-      # Lock the screen after 1 minute idle and before the system sleeps
-      # (e.g. when the laptop lid is closed). swayidle runs `loginctl
-      # lock-session`; DankMaterialShell locks on that signal because its
-      # loginctlLockIntegration is enabled by default.
+      # Lock the screen before the system sleeps (e.g. when the laptop lid
+      # is closed). swayidle runs `loginctl lock-session`; DankMaterialShell
+      # locks on that signal because its loginctlLockIntegration is enabled
+      # by default.
       services.swayidle = {
         enable = true;
-        timeouts = [
-          {
-            timeout = 60;
-            command = "${pkgs.systemd}/bin/loginctl lock-session";
-          }
-        ];
         # No `lock` event: it fires on the very signal `loginctl lock-session`
         # emits, so handling it with that command loops forever.
         events.before-sleep = "${pkgs.systemd}/bin/loginctl lock-session";
